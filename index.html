@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KGCL — 경기화학물류</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #060608;
+  --white: #F4F2EE;
+  --accent: #E8521A;
+  --accent2: #1A6BE8;
+  --mid: #1C1C22;
+  --muted: #5A5A6A;
+  --border: rgba(244,242,238,0.1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  mix-blend-mode: difference;
+}
+
+/* NOISE TEXTURE */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.4;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  background: rgba(6,6,8,0.7);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.nav-logo-mark {
+  width: 32px; height: 32px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  color: var(--black);
+  letter-spacing: 0;
+}
+.nav-logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  color: var(--white);
+  letter-spacing: 3px;
+}
+.nav-logo-sub {
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: -2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  font-weight: 500;
+}
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  background: var(--accent);
+  color: var(--black) !important;
+  padding: 10px 24px;
+  font-size: 11px !important;
+  letter-spacing: 2px !important;
+  font-weight: 700 !important;
+  transition: all 0.3s !important;
+}
+.nav-cta:hover {
+  background: var(--white) !important;
+  color: var(--black) !important;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 48px 80px 48px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(232,82,26,0.12);
+  border: 1px solid rgba(232,82,26,0.3);
+  padding: 8px 16px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  width: fit-content;
+  margin-bottom: 40px;
+  animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.2s both;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero-headline {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(60px, 8vw, 110px);
+  line-height: 0.9;
+  letter-spacing: 2px;
+  animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.35s both;
+  position: relative;
+}
+
+.hero-headline em {
+  font-style: normal;
+  color: var(--accent);
+  display: block;
+}
+
+.hero-desc {
+  margin-top: 32px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 420px;
+  animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.5s both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 48px;
+  animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.65s both;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--accent);
+  color: var(--black);
+  padding: 16px 32px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.btn-primary:hover {
+  background: var(--white);
+  transform: translateY(-2px);
+}
+.btn-primary svg { transition: transform 0.3s; }
+.btn-primary:hover svg { transform: translateX(4px); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  color: var(--white);
+  padding: 16px 32px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.btn-secondary:hover {
+  border-color: var(--white);
+  background: rgba(244,242,238,0.05);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 72px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+  animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.8s both;
+}
+.stat-item {}
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  color: var(--white);
+  line-height: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+.stat-num span {
+  font-size: 20px;
+  color: var(--accent);
+  margin-top: 4px;
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* HERO RIGHT - Visual */
+.hero-right {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-visual {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(232,82,26,0.08) 0%, transparent 50%),
+    linear-gradient(to bottom, transparent 60%, var(--black) 100%);
+  z-index: 2;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(244,242,238,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244,242,238,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 1;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 60px 60px; }
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+}
+.hero-orb-1 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(232,82,26,0.25) 0%, transparent 70%);
+  top: 10%; right: 5%;
+  animation: orbFloat 8s ease-in-out infinite;
+}
+.hero-orb-2 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(26,107,232,0.2) 0%, transparent 70%);
+  bottom: 20%; right: 30%;
+  animation: orbFloat 10s ease-in-out infinite reverse;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(20px, -30px); }
+}
+
+.hero-ship {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.floating-card {
+  background: rgba(28,28,34,0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  padding: 20px 24px;
+  position: absolute;
+  animation: cardFloat 6s ease-in-out infinite;
+}
+.floating-card:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+.floating-card:nth-child(2) { top: 45%; right: 8%; animation-delay: 2s; }
+.floating-card:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 4s; }
+
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.card-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.card-value {
+  font-family: 'Space Mono', monospace;
+  font-size: 18px;
+  color: var(--white);
+}
+.card-value.positive { color: #4ADE80; }
+.card-bar {
+  display: flex;
+  gap: 3px;
+  margin-top: 10px;
+}
+.bar-seg {
+  height: 3px;
+  flex: 1;
+  background: var(--border);
+  border-radius: 2px;
+}
+.bar-seg.filled { background: var(--accent); }
+
+/* BIG NUMBER DISPLAY */
+.hero-number-display {
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 280px;
+  color: rgba(244,242,238,0.02);
+  line-height: 1;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+/* TICKER */
+.ticker-strip {
+  background: var(--accent);
+  padding: 14px 0;
+  overflow: hidden;
+  position: relative;
+}
+.ticker-inner {
+  display: flex;
+  gap: 0;
+  animation: ticker 25s linear infinite;
+  width: max-content;
+}
+.ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 0 40px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: var(--black);
+  white-space: nowrap;
+}
+.ticker-dot {
+  width: 5px; height: 5px;
+  background: var(--black);
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* SECTIONS */
+section { padding: 120px 48px; }
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.section-label::before {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--accent);
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(42px, 5vw, 70px);
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+/* ABOUT */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+}
+
+.about-card {
+  background: var(--mid);
+  padding: 40px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.about-card:hover { background: #22222A; }
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.about-card:hover::before { transform: scaleX(1); }
+
+.about-card-icon {
+  width: 48px; height: 48px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+  color: var(--accent);
+}
+.about-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+.about-card-text {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.about-text {
+  font-size: 16px;
+  line-height: 2;
+  color: var(--muted);
+  margin-top: 32px;
+}
+.about-text strong { color: var(--white); font-weight: 500; }
+
+/* SERVICES */
+.services-section {
+  background: var(--mid);
+}
+
+.services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 64px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.service-card {
+  background: var(--black);
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  cursor: none;
+}
+.service-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(232,82,26,0.06) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.service-card:hover::after { opacity: 1; }
+.service-card:hover { background: #0E0E12; }
+
+.service-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+}
+
+.service-icon {
+  width: 56px; height: 56px;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+.service-icon svg { width: 100%; height: 100%; }
+
+.service-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.service-desc {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.service-tag {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  transition: all 0.3s;
+}
+.service-card:hover .service-tag {
+  border-color: rgba(232,82,26,0.3);
+  color: var(--white);
+}
+
+.service-arrow {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  width: 40px; height: 40px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted);
+  transition: all 0.3s;
+}
+.service-card:hover .service-arrow {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--black);
+  transform: rotate(-45deg);
+}
+
+/* PRODUCTS */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-top: 64px;
+}
+
+.product-item {
+  background: var(--black);
+  padding: 40px 32px;
+  position: relative;
+  transition: background 0.3s;
+  border-left: 2px solid transparent;
+}
+.product-item:hover {
+  background: var(--mid);
+  border-left-color: var(--accent);
+}
+
+.product-emoji {
+  font-size: 32px;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.product-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.product-detail {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* GLOBAL MAP SECTION */
+.global-section {
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+
+.global-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(232,82,26,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.global-content {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.route-display {
+  background: var(--mid);
+  border: 1px solid var(--border);
+  padding: 40px;
+  position: relative;
+}
+
+.route-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.route-line {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.route-port {
+  flex: 1;
+}
+.route-port-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+.route-port-country {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+.route-connector {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.route-dot {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.route-dash {
+  flex: 1;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0, var(--accent) 4px, transparent 4px, transparent 8px);
+}
+.route-type {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 2px;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 32px;
+}
+.cert-item {
+  border: 1px solid var(--border);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cert-icon { color: var(--accent); font-size: 18px; }
+.cert-text {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.cert-text strong { color: var(--white); font-size: 13px; display: block; }
+
+/* CONTACT */
+.contact-section {
+  background: var(--mid);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-top: 64px;
+}
+
+.contact-form-area {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+}
+
+.form-field {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1px;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 24px 0 8px;
+  font-size: 15px;
+  color: var(--white);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 300;
+  resize: none;
+  appearance: none;
+}
+
+.form-field select option { background: var(--mid); }
+
+.form-field label {
+  position: absolute;
+  top: 12px; left: 0;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  pointer-events: none;
+  transition: all 0.3s;
+}
+
+.form-field::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0;
+  width: 0; height: 1px;
+  background: var(--accent);
+  transition: width 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.form-field:focus-within::after { width: 100%; }
+
+.form-submit {
+  margin-top: 40px;
+  background: var(--accent);
+  color: var(--black);
+  border: none;
+  padding: 18px 48px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-family: 'Noto Sans KR', sans-serif;
+  cursor: none;
+  transition: all 0.3s;
+  width: fit-content;
+}
+.form-submit:hover {
+  background: var(--white);
+  transform: translateY(-2px);
+}
+
+.contact-info-area {}
+
+.contact-info-item {
+  display: flex;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+}
+.contact-info-item:first-child { border-top: 1px solid var(--border); }
+
+.contact-info-icon {
+  width: 40px; height: 40px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.contact-info-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.contact-info-value {
+  font-size: 15px;
+  color: var(--white);
+  line-height: 1.6;
+}
+
+.map-embed {
+  margin-top: 40px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+.map-embed iframe {
+  display: block;
+  filter: grayscale(100%) invert(90%) contrast(80%);
+  opacity: 0.7;
+}
+.map-embed::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(232,82,26,0.3);
+  pointer-events: none;
+}
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  border-top: 1px solid var(--border);
+  padding: 60px 48px 40px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid var(--border);
+}
+
+.footer-brand p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-top: 20px;
+  max-width: 280px;
+}
+
+.footer-col-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+  color: var(--white);
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-links a::before {
+  content: '';
+  width: 12px; height: 1px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.footer-links a:hover { color: var(--white); }
+.footer-links a:hover::before { opacity: 1; }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.footer-legal {
+  display: flex;
+  gap: 32px;
+}
+
+/* SCROLL INDICATOR */
+.scroll-indicator {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: var(--accent);
+  z-index: 1000;
+  transition: width 0.1s;
+}
+
+/* FADE ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE NAV TOGGLE */
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: none;
+  padding: 4px;
+}
+.mobile-menu-btn span {
+  display: block;
+  width: 24px; height: 1px;
+  background: var(--white);
+  transition: all 0.3s;
+}
+
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .about { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .products-grid { grid-template-columns: 1fr 1fr; }
+  .global-content { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  .mobile-menu-btn { display: flex; }
+}
+
+@media (max-width: 640px) {
+  nav { padding: 16px 20px; }
+  section { padding: 80px 20px; }
+  .hero-left { padding: 60px 20px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .products-grid { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .about-right { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-indicator" id="scrollIndicator"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">KG</div>
+    <div>
+      <div class="nav-logo-text">KGCL</div>
+      <div class="nav-logo-sub">경기화학물류</div>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#about">회사소개</a></li>
+    <li><a href="#services">서비스</a></li>
+    <li><a href="#products">취급제품</a></li>
+    <li><a href="#global">글로벌</a></li>
+    <li><a href="#contact" class="nav-cta">문의하기</a></li>
+  </ul>
+
+  <button class="mobile-menu-btn" aria-label="메뉴">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Since 2000 · Gyeonggi Chemical Logistics</div>
+
+    <h1 class="hero-headline">
+      GLOBAL<br>
+      <em>CHEM</em><br>
+      LOGISTICS
+    </h1>
+
+    <p class="hero-desc">
+      석유화학제품의 <strong>판매·유통·수출입</strong>을 전문으로 하는<br>
+      (주)경기화학물류는 안전하고 신뢰할 수 있는<br>
+      글로벌 화학물류 파트너입니다.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">
+        서비스 보기
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <a href="#contact" class="btn-secondary">문의하기</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">25<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Safety Record</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24<span>/7</span></div>
+        <div class="stat-label">Operation</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-visual"></div>
+    <div class="hero-number-display">KGCL</div>
+
+    <div class="hero-ship">
+      <!-- Floating Status Cards -->
+      <div class="floating-card">
+        <div class="card-label">화물 상태</div>
+        <div class="card-value positive">● 정상 운항중</div>
+        <div class="card-bar">
+          <div class="bar-seg filled"></div>
+          <div class="bar-seg filled"></div>
+          <div class="bar-seg filled"></div>
+          <div class="bar-seg filled"></div>
+          <div class="bar-seg"></div>
+        </div>
+      </div>
+
+      <div class="floating-card">
+        <div class="card-label">금일 처리량</div>
+        <div class="card-value">248 <span style="font-size:12px;color:var(--muted)">TON</span></div>
+      </div>
+
+      <div class="floating-card">
+        <div class="card-label">안전 운행일</div>
+        <div class="card-value" style="color:var(--accent)">9,125 DAYS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-strip">
+  <div class="ticker-inner">
+    <div class="ticker-item">화학물류 전문기업 <span class="ticker-dot"></span></div>
+    <div class="ticker-item">국내화물운송 <span class="ticker-dot"></span></div>
+    <div class="ticker-item">해상수출입 <span class="ticker-dot"></span></div>
+    <div class="ticker-item">석유화학제품 유통 <span class="ticker-dot"></span></div>
+    <div class="ticker-item">잉크 · 페인트 · 섬유 <span class="ticker-dot"></span></div>
+    <div class="ticker-item">금속가공제 <span class="ticker-dot"></span></div>
+    <div class="ticker-item">안전한 화학물류 파트너 <span class="ticker-dot"></span></div>
+    <div class="ticker-item">경기도 화성 기반 <span class="ticker-dot"></span></div>
+    <!-- REPEAT -->
+    <div class="ticker-item">화학물류 전문기업 <span class="ticker-dot"></span></div>
+    <div class="ticker-item">국내화물운송 <span class="ticker-dot"></span></div>
+    <div class="ticker-item">해상수출입 <span class="ticker-dot"></span></div>
+    <div class="ticker-item">석유화학제품 유통 <span class="ticker-dot"></span></div>
+    <div class="ticker-item">잉크 · 페인트 · 섬유 <span class="ticker-dot"></span></div>
+    <div class="ticker-item">금속가공제 <span class="ticker-dot"></span></div>
+    <div class="ticker-item">안전한 화학물류 파트너 <span class="ticker-dot"></span></div>
+    <div class="ticker-item">경기도 화성 기반 <span class="ticker-dot"></span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <div class="about-left reveal">
+      <div class="section-label">About KGCL</div>
+      <h2 class="section-title">신뢰로 쌓은<br>25년의 역사</h2>
+      <p class="about-text">
+        (주)경기화학물류는 <strong>석유화학제품 전문 물류기업</strong>으로서, 경기도 화성에서 출발하여 국내외 화학물류 시장을 선도하고 있습니다.<br><br>
+        안전을 최우선으로 하는 기업 문화와 <strong>전문 인력</strong>, 최신 시설을 바탕으로 고객에게 최고의 물류 서비스를 제공합니다.
+      </p>
+    </div>
+    <div class="about-right reveal">
+      <div class="about-card">
+        <div class="about-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="about-card-title">안전 제일</div>
+        <div class="about-card-text">위험물 취급 전문 자격 보유, 안전관리 시스템으로 무사고 운영</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <div class="about-card-title">글로벌 네트워크</div>
+        <div class="about-card-text">국내 전국 운송망과 해외 수출입 루트 보유</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <div class="about-card-title">신속 대응</div>
+        <div class="about-card-text">24시간 모니터링 체계와 긴급 대응 시스템 운영</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="about-card-title">전문 인력</div>
+        <div class="about-card-text">화학물류 전문가로 구성된 숙련된 운영팀</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services-section">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-label">Services</div>
+      <h2 class="section-title">전문 물류<br>서비스</h2>
+    </div>
+    <a href="#contact" class="btn-secondary">전체 서비스 문의</a>
+  </div>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="4" y="20" width="36" height="22" rx="2"/>
+          <path d="M40 28h8l6 8v6H40V28z"/>
+          <circle cx="14" cy="44" r="4"/><circle cx="34" cy="44" r="4"/><circle cx="48" cy="44" r="4"/>
+          <path d="M4 28h30"/>
+        </svg>
+      </div>
+      <div class="service-title">국내 화물<br>운송</div>
+      <div class="service-desc">전국 물류 네트워크를 활용한 안전하고 신속한 화학제품 육상운송 서비스를 제공합니다.</div>
+      <div class="service-tags">
+        <span class="service-tag">탱크로리</span>
+        <span class="service-tag">벌크운송</span>
+        <span class="service-tag">전국배송</span>
+      </div>
+      <div class="service-arrow">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M4 36 C14 24 24 40 34 28 C44 16 50 30 52 36"/>
+          <rect x="8" y="36" width="40" height="10" rx="1"/>
+          <path d="M6 36h44M28 24v-10M22 20l6-6 6 6"/>
+        </svg>
+      </div>
+      <div class="service-title">해상<br>수출입</div>
+      <div class="service-desc">글로벌 항만 네트워크를 통한 화학제품 해상 수출입 및 통관 원스톱 서비스를 제공합니다.</div>
+      <div class="service-tags">
+        <span class="service-tag">FCL/LCL</span>
+        <span class="service-tag">통관대행</span>
+        <span class="service-tag">포워딩</span>
+      </div>
+      <div class="service-arrow">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="6" y="10" width="44" height="36" rx="2"/>
+          <path d="M6 22h44M18 10v36M6 34h12"/>
+          <circle cx="34" cy="34" r="8"/>
+          <path d="M34 30v4l3 2"/>
+        </svg>
+      </div>
+      <div class="service-title">보관<br>시설</div>
+      <div class="service-desc">화성시 소재 전용 보관시설에서 화학제품의 안전한 보관 및 재고관리 서비스를 운영합니다.</div>
+      <div class="service-tags">
+        <span class="service-tag">위험물창고</span>
+        <span class="service-tag">온도관리</span>
+        <span class="service-tag">재고관리</span>
+      </div>
+      <div class="service-arrow">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="reveal">
+    <div class="section-label">Products</div>
+    <h2 class="section-title">취급 제품</h2>
+  </div>
+
+  <div class="products-grid reveal">
+    <div class="product-item">
+      <span class="product-emoji">🖨️</span>
+      <div class="product-name">잉크류</div>
+      <div class="product-detail">인쇄용 잉크, 특수 잉크, 산업용 코팅제 등 다양한 잉크 제품 취급</div>
+    </div>
+    <div class="product-item">
+      <span class="product-emoji">🎨</span>
+      <div class="product-name">페인트류</div>
+      <div class="product-detail">산업용 도료, 방청 페인트, 특수 코팅 등 페인트 전 제품</div>
+    </div>
+    <div class="product-item">
+      <span class="product-emoji">🧵</span>
+      <div class="product-name">섬유 화학</div>
+      <div class="product-detail">섬유 염료, 조제제, 가공 화학품 등 섬유 산업 전용 화학제품</div>
+    </div>
+    <div class="product-item">
+      <span class="product-emoji">⚙️</span>
+      <div class="product-name">금속가공제</div>
+      <div class="product-detail">절삭유, 방청유, 세정제 등 금속 가공 산업용 화학제품</div>
+    </div>
+    <div class="product-item">
+      <span class="product-emoji">🛢️</span>
+      <div class="product-name">석유화학 원료</div>
+      <div class="product-detail">석유화학 유도체, 용제류, 고분자 원료 등 기초 화학물질</div>
+    </div>
+    <div class="product-item">
+      <span class="product-emoji">🧪</span>
+      <div class="product-name">산업용 화학품</div>
+      <div class="product-detail">산업 공정용 특수 화학품, 세정제, 계면활성제 등</div>
+    </div>
+    <div class="product-item">
+      <span class="product-emoji">🌊</span>
+      <div class="product-name">수처리 화학</div>
+      <div class="product-detail">수처리용 약품, 응집제, 살균제 등 환경 화학 제품</div>
+    </div>
+    <div class="product-item">
+      <span class="product-emoji">🔬</span>
+      <div class="product-name">특수 화학</div>
+      <div class="product-detail">전자 산업, 반도체 공정용 고순도 특수 화학물질</div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL -->
+<section id="global" class="global-section">
+  <div class="global-bg"></div>
+  <div class="global-content">
+    <div class="reveal">
+      <div class="section-label">Global Network</div>
+      <h2 class="section-title">글로벌<br>물류<br>네트워크</h2>
+      <p style="margin-top:32px; font-size:15px; line-height:1.9; color:var(--muted);">
+        국내 전역을 아우르는 운송망과 주요 항만을 통한 해외 수출입 루트를 보유하고 있습니다. 고객의 화물이 안전하게 목적지에 도달할 수 있도록 최적의 물류 경로를 제안합니다.
+      </p>
+      <div class="cert-grid" style="margin-top:40px;">
+        <div class="cert-item">
+          <div class="cert-icon">🛡️</div>
+          <div class="cert-text">
+            <strong>위험물 취급허가</strong>
+            화학물질 전문 인가 보유
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">🚢</div>
+          <div class="cert-text">
+            <strong>해상운송 등록</strong>
+            국제 해상운송 자격 보유
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">📋</div>
+          <div class="cert-text">
+            <strong>통관 대행</strong>
+            수출입 통관 전문 서비스
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">✅</div>
+          <div class="cert-text">
+            <strong>품질 보증</strong>
+            화물 손망실 0% 목표 운영
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="route-display">
+        <div class="route-title">// 주요 운송 루트</div>
+
+        <div style="margin-bottom:32px;">
+          <div style="font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:16px;">국내 육상</div>
+          <div class="route-line">
+            <div class="route-port">
+              <div class="route-port-name">화성</div>
+              <div class="route-port-country">Hwaseong, KR</div>
+            </div>
+            <div class="route-connector">
+              <div class="route-dot"></div>
+              <div class="route-dash"></div>
+              <div class="route-dot"></div>
+            </div>
+            <div class="route-port">
+              <div class="route-port-name">전국</div>
+              <div class="route-port-country">Nationwide</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);text-align:center;letter-spacing:1px;">탱크로리 · 탱크컨테이너</div>
+        </div>
+
+        <div>
+          <div style="font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:16px;">해상 수출입</div>
+          <div class="route-line">
+            <div class="route-port">
+              <div class="route-port-name">인천</div>
+              <div class="route-port-country">Incheon Port</div>
+            </div>
+            <div class="route-connector">
+              <div class="route-dot"></div>
+              <div class="route-dash"></div>
+              <div class="route-dot"></div>
+            </div>
+            <div class="route-port">
+              <div class="route-port-name">글로벌</div>
+              <div class="route-port-country">Worldwide</div>
+            </div>
+          </div>
+          <div class="route-line" style="margin-top:20px;">
+            <div class="route-port">
+              <div class="route-port-name">평택</div>
+              <div class="route-port-country">Pyeongtaek Port</div>
+            </div>
+            <div class="route-connector">
+              <div class="route-dot"></div>
+              <div class="route-dash"></div>
+              <div class="route-dot"></div>
+            </div>
+            <div class="route-port">
+              <div class="route-port-name">아시아</div>
+              <div class="route-port-country">Asia Pacific</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Stats -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);margin-top:40px;">
+          <div style="background:var(--black);padding:20px;text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--accent);">3</div>
+            <div style="font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-top:4px;">거점 시설</div>
+          </div>
+          <div style="background:var(--black);padding:20px;text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--accent);">15+</div>
+            <div style="font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-top:4px;">제품군</div>
+          </div>
+          <div style="background:var(--black);padding:20px;text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--accent);">∞</div>
+            <div style="font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-top:4px;">신뢰</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="reveal">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">함께 시작해요</h2>
+  </div>
+
+  <div class="contact-grid reveal">
+    <div class="contact-form-area">
+      <div class="form-row">
+        <div class="form-field">
+          <label>성함</label>
+          <input type="text" placeholder="">
+        </div>
+        <div class="form-field">
+          <label>연락처</label>
+          <input type="tel" placeholder="">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>회사명</label>
+        <input type="text" placeholder="">
+      </div>
+      <div class="form-field">
+        <label>문의 분류</label>
+        <select>
+          <option value="">선택하세요</option>
+          <option>국내 화물 운송</option>
+          <option>해상 수출입</option>
+          <option>제품 문의</option>
+          <option>시설 이용</option>
+          <option>기타</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>문의 내용</label>
+        <textarea rows="5" placeholder=""></textarea>
+      </div>
+      <button class="form-submit">
+        문의 보내기 →
+      </button>
+    </div>
+
+    <div class="contact-info-area">
+      <div class="contact-info-item">
+        <div class="contact-info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-info-label">Address</div>
+          <div class="contact-info-value">경기도 화성시 비봉면<br>화성로 1555번길 25</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.1a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 15z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-info-label">Phone</div>
+          <div class="contact-info-value">031-355-9826<br><span style="font-size:13px;color:var(--muted);">010-5336-6111 / 010-3248-9826</span></div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-info-label">Email</div>
+          <div class="contact-info-value">cbmc30@bill36524.com</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-info-label">Hours</div>
+          <div class="contact-info-value">AM 09:00 — PM 06:00<br><span style="font-size:13px;color:var(--muted);">점심 12:00 — 13:00</span></div>
+        </div>
+      </div>
+
+      <div class="map-embed">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3176.950270097065!2d126.85121991558145!3d37.22515545136189!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357b6c8e5f8f7dd9%3A0x5fe5d152f0b63c84!2z6rK96riw64-EIO2ZlOyEseyLnCDruYTrtInrqbQg7ZmU7ISx66GcMTU1NeuyiOq4uCAyNQ!5e0!3m2!1sko!2skr!4v1606353211032!5m2!1sko!2skr"
+          width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="text-decoration:none;">
+        <div class="nav-logo-mark">KG</div>
+        <div>
+          <div class="nav-logo-text">KGCL</div>
+          <div class="nav-logo-sub">경기화학물류</div>
+        </div>
+      </a>
+      <p>석유화학제품의 판매·유통·수출입을 전문으로 하는 글로벌 화학물류 파트너. 안전과 신뢰를 최우선으로 합니다.</p>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#about">회사 소개</a></li>
+        <li><a href="#about">인사말</a></li>
+        <li><a href="#about">연혁</a></li>
+        <li><a href="#contact">찾아오시는 길</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">국내화물운송</a></li>
+        <li><a href="#services">해상수출입</a></li>
+        <li><a href="#services">보관 시설</a></li>
+        <li><a href="#products">취급 제품</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:031-355-9826">031-355-9826</a></li>
+        <li><a href="mailto:cbmc30@bill36524.com">이메일 문의</a></li>
+        <li><a href="#contact">온라인 문의</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>
+      <span>© 2026 (주)경기화학물류.</span>
+      <span style="margin-left:16px;color:var(--muted);font-size:11px;">사업자번호 124-85-48781 · 대표자 김종심</span>
+    </div>
+    <div class="footer-legal">
+      <a href="#" style="color:var(--muted);text-decoration:none;font-size:11px;">개인정보처리방침</a>
+      <a href="#" style="color:var(--muted);text-decoration:none;font-size:11px;">이용약관</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.left = mouseX - 5 + 'px';
+  cursor.style.top = mouseY - 5 + 'px';
+});
+
+function animateRing() {
+  ringX += (mouseX - ringX - 18) * 0.12;
+  ringY += (mouseY - ringY - 18) * 0.12;
+  ring.style.left = ringX + 'px';
+  ring.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .service-card, .about-card, .product-item').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'scale(2.5)';
+    ring.style.transform = 'scale(1.5)';
+    ring.style.opacity = '0.5';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'scale(1)';
+    ring.style.transform = 'scale(1)';
+    ring.style.opacity = '1';
+  });
+});
+
+// SCROLL PROGRESS
+const scrollIndicator = document.getElementById('scrollIndicator');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / docHeight) * 100;
+  scrollIndicator.style.width = progress + '%';
+});
+
+// REVEAL ON SCROLL
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, 100);
+    }
+  });
+}, { threshold: 0.1 });
+
+reveals.forEach(el => observer.observe(el));
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// NAV SCROLL EFFECT
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 80) {
+    nav.style.background = 'rgba(6,6,8,0.95)';
+  } else {
+    nav.style.background = 'rgba(6,6,8,0.7)';
+  }
+});
+
+// COUNT UP ANIMATION
+function countUp(el, target, suffix = '') {
+  let count = 0;
+  const increment = target / 60;
+  const timer = setInterval(() => {
+    count += increment;
+    if (count >= target) {
+      count = target;
+      clearInterval(timer);
+    }
+    el.textContent = Math.floor(count) + suffix;
+  }, 20);
+}
+
+// Animate stats when visible
+const statNums = document.querySelectorAll('.stat-num');
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const text = el.textContent;
+      statsObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+statNums.forEach(el => statsObserver.observe(el));
+</script>
+</body>
+</html>
