@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111e2c">
+<title>산업용 용제 구매 | KGCL 경기화학물류</title>
+<meta name="description" content="경기화학물류 산업용 용제 카탈로그. 품명이나 CAS 번호로 검색하고 필요한 포장과 수량으로 견적 또는 발주를 요청하세요.">
+<link rel="stylesheet" href="store.css">
+<link rel="stylesheet" href="checkout.css">
+<script defer src="catalog.js"></script><script defer src="checkout.js"></script><script defer src="store.js"></script>
+</head>
+<body>
+<a class="skip" href="#catalog">제품 목록으로 이동</a>
+<header class="masthead"><div class="frame mast-inner">
+<a class="brand" href="#top" aria-label="경기화학물류 용제 구매 홈"><b class="wordmark" lang="en">KGCL<span></span></b><span class="brandname">경기화학물류</span></a>
+<nav aria-label="주 메뉴"><a href="#catalog">용제 카탈로그</a><a href="#guide">구매 안내</a></nav>
+<button type="button" class="bag" id="open-cart"><i class="bag-icon" aria-hidden="true"></i>요청 목록 <span id="bag-count">0</span></button>
+</div></header>
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+<img class="hero-photo" src="warehouse.webp" alt="" fetchpriority="high">
+<div class="hero-tone"></div><div class="frame hero-inner">
+<p class="hero-label" lang="en"><span></span> INDUSTRIAL SOLVENTS</p>
+<h1 id="hero-title">산업용 용제<br>구매 카탈로그<span class="title-dot">.</span></h1>
+<p class="hero-description">필요한 용제를 찾고, 포장과 수량에 맞는<br class="narrow-break"> 견적을 요청하세요.</p>
+<a class="hero-action" href="#catalog">용제 찾아보기</a>
+</div>
+</section>
+<div class="info-band"><div class="frame band-inner">
+<div><span>거래 유형</span><strong>기업 간 견적 · 발주</strong></div><div><span>포장 상담</span><strong>드럼 · IBC · 벌크</strong></div><a href="tel:031-355-9826"><span>구매 상담</span><b>031-355-9826</b></a>
+</div></div>
+<section id="catalog" class="frame catalog-section" aria-labelledby="catalog-title">
+<div class="catalog-heading"><div><p class="kicker" lang="en">PRODUCT CATALOG</p><h2 id="catalog-title">용제 카탈로그</h2></div>
+<label class="searchbar"><i class="search-icon" aria-hidden="true"></i><input id="search" type="search" aria-label="제품명, CAS 번호 또는 용도 검색" placeholder="품명, CAS 번호, 용도 검색"></label></div>
+<div class="catalog-controls"><div id="filters" role="group" aria-label="용제 계열"></div><span class="result-count" id="result-count" aria-live="polite"></span></div>
+<div class="ledger"><div class="columns" aria-hidden="true"><span>제품명</span><span>CAS 번호</span><span>포장 옵션</span><span>구매 요청</span></div><div id="products"></div></div>
+<div class="no-results" id="no-results" hidden><strong>조건에 맞는 용제가 없습니다.</strong><p>다른 품명이나 CAS 번호로 검색해 보세요.</p><button type="button" id="clear">검색 조건 초기화</button></div>
+<p class="catalog-note">품목별 공급 가능 여부, 포장 중량, 단가와 운임은 견적서에서 확인할 수 있습니다.</p>
+<noscript>제품 검색과 요청 목록을 사용하려면 자바스크립트를 켜 주세요. 전화 문의 031-355-9826.</noscript>
+</section>
+<section class="guide" id="guide" aria-labelledby="guide-title"><div class="frame guide-inner">
+<div><p class="kicker" lang="en">ORDER GUIDE</p><h2 id="guide-title">구매 안내</h2><a class="phone" href="tel:031-355-9826">구매 상담 031-355-9826</a></div>
+<div class="guide-lines">
+<details open><summary>처음 견적을 요청할 때</summary><p>제품을 요청 목록에 담고 포장, 수량, 납품 지역을 입력하세요. 담당자가 공급 가능 여부와 단가, 운임, 납기를 확인해 회신합니다.</p></details>
+<details><summary>견적서를 받고 발주할 때</summary><p>요청 목록에서 ‘발주 요청’을 선택하고 받은 견적번호를 적어 주세요. 담당자가 견적 조건과 요청 내용을 대조한 뒤 주문 확정 여부를 안내합니다.</p></details>
+<details><summary>제품 규격 · SDS가 필요할 때</summary><p>필요한 등급이나 물질안전보건자료(SDS)를 요청 사항에 적어 주세요. 담당자가 공급 제품에 맞는 자료를 안내합니다.</p></details>
+</div></div></section>
+</main>
+<footer class="foot"><div class="frame foot-inner"><div class="foot-brand"><span class="wordmark" lang="en">KGCL<span></span></span><b>경기화학물류</b></div><div><span>경기도 화성시 비봉면 화성로1555번길 25</span><a href="mailto:cbmc30@bill36524.com">cbmc30@bill36524.com</a></div><a class="staff" href="../">KGCL 회사 홈페이지</a></div></footer>
+<dialog id="product-dialog" class="spec-dialog" aria-labelledby="spec-title"><div class="spec-top"><p class="kicker" lang="en">PRODUCT DETAILS</p><button type="button" class="close-detail" aria-label="닫기">×</button></div><div class="spec-body"><p id="spec-family"></p><h2 id="spec-title"></h2><p id="spec-en"></p><dl id="spec-list"></dl><button type="button" id="spec-add" class="hero-action">요청 목록에 담기</button></div></dialog>
+<dialog class="kc-drawer" id="kgcl-checkout" aria-labelledby="kc-title">
+  <header class="kc-head">
+    <div><p class="kc-eyebrow">KGCL SALES</p><h2 id="kc-title" tabindex="-1">요청 목록</h2></div>
+    <button type="button" class="kc-x" id="kc-close" aria-label="요청 창 닫기">×</button>
+  </header>
+  <div class="kc-body">
+    <section class="kc-view" id="kc-basket" aria-label="품목 선택">
+      <div class="kc-empty" id="kc-empty" hidden>
+        <strong>담은 용제가 없습니다.</strong><p>카탈로그에서 필요한 용제를 선택해 주세요.</p>
+        <button type="button" class="kc-primary" id="kc-browse">용제 둘러보기</button>
+      </div>
+      <div id="kc-lines"></div>
+      <div id="kc-totals" class="kc-summary" aria-live="polite"></div>
+      <p class="kc-footnote" id="kc-basket-note">포장별 중량과 공급 단가, 운송비는 견적에서 확인할 수 있습니다. 벌크 수량은 kg 단위로 입력해 주세요.</p>
+    </section>
+    <form class="kc-view" id="kc-form" hidden>
+      <button type="button" class="kc-back" id="kc-back">품목 다시 보기</button>
+      <p class="kc-compact" id="kc-choice-summary"></p>
+      <fieldset class="kc-kinds">
+        <legend>요청 유형</legend>
+        <label><input type="radio" name="kind" value="quote" checked> 견적 요청</label>
+        <label><input type="radio" name="kind" value="order"> 발주 요청</label>
+      </fieldset>
+      <p class="kc-field-help" id="kc-kind-help">필요한 용제의 단가와 납품 조건을 문의합니다.</p>
+      <label class="kc-field" id="kc-quote-field" hidden>견적번호<input name="quoteRef" maxlength="80" placeholder="KGCL에서 받은 견적서 번호" autocomplete="off"></label>
+      <div class="kc-fields">
+        <label class="kc-field">회사명<input name="company" required maxlength="80" autocomplete="organization"></label>
+        <label class="kc-field">담당자명<input name="contact" required maxlength="80" autocomplete="name"></label>
+        <label class="kc-field kc-wide">회신 이메일<input name="email" type="email" required maxlength="150" autocomplete="email" inputmode="email"></label>
+        <label class="kc-field">납품 지역<input name="region" required maxlength="80" autocomplete="address-level2" placeholder="예) 경기도 화성시"></label>
+        <label class="kc-field">희망 납기 <span>(선택)</span><input name="due" type="date"></label>
+        <label class="kc-field kc-wide">요청 사항 <span>(선택)</span><textarea name="notes" rows="3" maxlength="500" placeholder="필요한 규격이나 서류가 있으면 알려 주세요."></textarea></label>
+      </div>
+      <p class="kc-privacy">회사명과 연락처는 이번 거래의 견적 회신과 납품 협의에 사용됩니다.</p>
+    </form>
+    <section class="kc-view kc-result" id="kc-receipt" hidden>
+      <span class="kc-complete-icon" aria-hidden="true">✓</span>
+      <h3>요청을 접수했습니다.</h3>
+      <p>접수번호를 보관해 주세요. 담당자가 공급 조건과 일정을 확인한 뒤 입력하신 이메일로 회신합니다.</p>
+      <dl><dt>접수번호</dt><dd id="kc-reference"></dd></dl>
+    </section>
+    <section class="kc-view kc-result" id="kc-mail" hidden>
+      <h3>메일에서 요청을 보내 주세요.</h3>
+      <p>아래 내용을 확인한 뒤 메일 앱의 보내기 버튼을 눌러 주세요.</p>
+      <dl><dt>담당자 이메일</dt><dd><a href="mailto:cbmc30@bill36524.com">cbmc30@bill36524.com</a></dd></dl>
+      <label class="kc-field">요청서 내용<textarea id="kc-mail-text" readonly rows="8"></textarea></label>
+      <div class="kc-mail-actions"><a class="kc-primary" id="kc-mail-link" href="mailto:cbmc30@bill36524.com">메일 앱 열기</a><button class="kc-secondary" type="button" id="kc-copy">내용 복사</button></div>
+      <p class="kc-mail-hint">메일을 사용할 수 없으면 <a href="tel:0313559826">031-355-9826</a>으로 문의해 주세요.</p>
+      <button type="button" class="kc-back" id="kc-mail-edit">요청서 수정</button>
+    </section>
+    <p class="kc-error" id="kc-error" role="alert" hidden></p>
+    <p class="kc-feedback" id="kc-feedback" role="status" hidden></p>
+  </div>
+  <footer class="kc-actions">
+    <button type="button" class="kc-primary kc-full" id="kc-next">요청서 작성</button>
+    <button type="submit" form="kc-form" class="kc-primary kc-full" id="kc-submit" hidden>견적 요청 접수</button>
+    <button type="button" class="kc-secondary kc-full" id="kc-done" hidden>카탈로그로 돌아가기</button>
+  </footer>
+</dialog>
+<div id="kc-toast" class="kc-toast" hidden><span role="status" id="kc-toast-label"></span><button type="button" id="kc-toast-open">요청 목록 보기</button></div>
+
+</body></html>
