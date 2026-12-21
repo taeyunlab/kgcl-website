@@ -1,0 +1,29 @@
+name: kgcl
+
+services:
+  kgcl-web:
+    build: .
+    image: kgcl-web:${IMAGE_TAG:-local}
+    container_name: kgcl-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${HOST_PORT:-3001}:3000"
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+      TZ: Asia/Seoul
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - kgcl-net
+
+networks:
+  kgcl-net:
+    name: kgcl-net

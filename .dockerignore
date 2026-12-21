@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+build
+coverage
+*.tsbuildinfo
+next-env.d.ts
+.git
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.pem
+*.key
+*.log
