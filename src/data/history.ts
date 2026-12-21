@@ -66,8 +66,7 @@ export const COMPANY_HISTORY: HistoryYearGroup[] = [
   {
     year: "1992",
     entries: [
-      { month: "02", title: "전국 화물운송 물류시스템 전문" },
-      { month: "01", title: "경기통운 회사 설립" },
+      { month: "02", title: "경기화학 설립 · 전국 화물운송 물류시스템 전문" },
     ],
   },
 ];

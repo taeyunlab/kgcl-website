@@ -1,9 +1,15 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { MAIN_NAVIGATION } from "@/data/navigation";
+import {
+  getCurrentUser,
+  logoutUser,
+  subscribeAuth,
+  type AuthUser,
+} from "@/lib/auth";
 
 interface SiteHeaderProps {
   onOpenMobileMenu: () => void;
@@ -14,6 +20,18 @@ export default function SiteHeader({ onOpenMobileMenu }: SiteHeaderProps) {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [user, setUser] = useState<AuthUser | null>(null);
+
+  useEffect(() => {
+    const sync = () => setUser(getCurrentUser());
+    sync();
+    return subscribeAuth(sync);
+  }, []);
+
+  const handleLogout = () => {
+    logoutUser();
+    router.push("/");
+  };
 
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
@@ -42,6 +60,38 @@ export default function SiteHeader({ onOpenMobileMenu }: SiteHeaderProps) {
 
   return (
     <header className="rd-header">
+      <div className="rd-util-bar">
+        <div className="kgcl-container rd-util-inner">
+          <Link href="/" className="rd-util-link">
+            Home
+          </Link>
+          <span className="rd-util-sep" aria-hidden="true" />
+          {user ? (
+            <>
+              <span className="rd-util-user">{user.name}님</span>
+              <span className="rd-util-sep" aria-hidden="true" />
+              <button
+                type="button"
+                className="rd-util-link"
+                onClick={handleLogout}
+              >
+                로그아웃
+              </button>
+            </>
+          ) : (
+            <>
+              <Link href="/login" className="rd-util-link">
+                로그인
+              </Link>
+              <span className="rd-util-sep" aria-hidden="true" />
+              <Link href="/register" className="rd-util-link">
+                회원가입
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
+
       <div className="kgcl-container rd-header-inner">
         <Link href="/" className="rd-brand" aria-label="(주)경기화학물류 홈">
           KGCL

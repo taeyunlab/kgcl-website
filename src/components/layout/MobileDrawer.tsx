@@ -1,8 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MAIN_NAVIGATION } from "@/data/navigation";
+import {
+  getCurrentUser,
+  logoutUser,
+  subscribeAuth,
+  type AuthUser,
+} from "@/lib/auth";
 
 interface MobileDrawerProps {
   isOpen: boolean;
@@ -11,6 +17,13 @@ interface MobileDrawerProps {
 
 export default function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
   const [expandedId, setExpandedId] = useState<string | null>("company");
+  const [user, setUser] = useState<AuthUser | null>(null);
+
+  useEffect(() => {
+    const sync = () => setUser(getCurrentUser());
+    sync();
+    return subscribeAuth(sync);
+  }, []);
 
   if (!isOpen) return null;
 
@@ -19,7 +32,9 @@ export default function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
       <div className="rd-drawer-backdrop" onClick={onClose} aria-hidden="true" />
       <aside className="rd-drawer" aria-label="모바일 메뉴">
         <div className="rd-drawer-head">
-          <span className="rd-brand">KGCL</span>
+          <Link href="/" className="rd-brand" onClick={onClose}>
+            KGCL
+          </Link>
           <button
             type="button"
             className="rd-icon-btn"
@@ -31,6 +46,40 @@ export default function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
               <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
           </button>
+        </div>
+
+        <div className="rd-drawer-auth">
+          {user ? (
+            <>
+              <span style={{ flex: 1, fontSize: "14px", fontWeight: 600, color: "#0c2d57" }}>
+                {user.name}님
+              </span>
+              <button
+                type="button"
+                className="rd-drawer-auth-btn"
+                style={{ flex: "0 0 auto", padding: "8px 14px" }}
+                onClick={() => {
+                  logoutUser();
+                  onClose();
+                }}
+              >
+                로그아웃
+              </button>
+            </>
+          ) : (
+            <>
+              <Link href="/login" className="rd-drawer-auth-btn" onClick={onClose}>
+                로그인
+              </Link>
+              <Link
+                href="/register"
+                className="rd-drawer-auth-btn primary"
+                onClick={onClose}
+              >
+                회원가입
+              </Link>
+            </>
+          )}
         </div>
 
         <div className="rd-drawer-body">

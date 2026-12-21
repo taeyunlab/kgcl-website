@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SubPageLayout from "@/components/layout/SubPageLayout";
-import PreparingPage from "@/components/common/PreparingPage";
+import RegisterForm from "@/components/auth/RegisterForm";
 
 export const metadata: Metadata = {
   title: "회원가입",
@@ -10,11 +10,10 @@ export default function RegisterPage() {
   return (
     <SubPageLayout
       pageTitle="회원가입"
-      activeGroupId="community"
+      activeGroupId="member"
       activeHref="/register"
     >
-      <PreparingPage title="회원가입" />
+      <RegisterForm />
     </SubPageLayout>
   );
 }
-
