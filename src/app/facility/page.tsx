@@ -17,16 +17,18 @@ export default function FacilityPage() {
         <div className="sub0201_tit">
           <h2>시설현황</h2>
         </div>
-        <div className="sub_cont_bg">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/facility_bg.png" alt="시설현황 배경" />
-        </div>
-        <div className="sub0201_cont_text">
-          <ul>
-            {FACILITY_SPECS.map((spec) => (
-              <li key={spec}>&#8226; {spec}</li>
-            ))}
-          </ul>
+        <div className="sub0201_hero">
+          <div className="sub_cont_bg">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/facility_bg.png" alt="시설현황 배경" />
+          </div>
+          <div className="sub0201_cont_text">
+            <ul>
+              {FACILITY_SPECS.map((spec) => (
+                <li key={spec}>&#8226; {spec}</li>
+              ))}
+            </ul>
+          </div>
         </div>
         <div className="sub_bom">
           <ul>

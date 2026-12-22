@@ -823,6 +823,7 @@ button {
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   padding: 40px 36px;
+  text-align: center;
 }
 
 .sub0101_tit {
@@ -904,30 +905,43 @@ button {
   margin-bottom: 20px;
 }
 
-.sub0201 .sub_cont_bg {
+.sub0201_hero {
+  position: relative;
   border-radius: 14px;
   overflow: hidden;
-  margin-bottom: 24px;
+  margin-bottom: 32px;
+}
+
+.sub0201 .sub_cont_bg {
+  margin-bottom: 0;
 }
 
 .sub0201 .sub_cont_bg img {
   width: 100%;
+  display: block;
 }
 
 .sub0201_cont_text {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 24px 28px;
-  margin-bottom: 32px;
+  position: absolute;
+  top: 50%;
+  left: 44px;
+  transform: translateY(-50%);
+  width: 52%;
+  color: #fff;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
 }
 
 .sub0201_cont_text ul {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px 24px;
-  font-size: 15px;
-  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #fff;
 }
 
 .sub0201 .sub_bom > ul > li {
@@ -1177,6 +1191,26 @@ button {
 
   .sub0301 .content ul {
     grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .sub0201 .sub_cont_bg {
+    display: none;
+  }
+
+  .sub0201_cont_text {
+    position: static;
+    transform: none;
+    width: 100%;
+    background: var(--kgcl-navy);
+    border-radius: 14px;
+    padding: 24px 22px;
+  }
+
+  .sub0201_cont_text ul {
+    font-size: 15px;
+    gap: 10px;
   }
 }
 
