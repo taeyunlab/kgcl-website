@@ -125,9 +125,9 @@ IMAGE_TAG=<이전_커밋_해시> HOST_PORT=3001 docker compose up -d --no-build
 ```
 `~/backups/kgcl`에 압축 파일을 만들고 14일이 지난 파일은 지웁니다. 사이트는 멈추지 않습니다.
 
-매일 새벽 4시에 실행하려면 위 명령을 한 번 실행해 본 뒤 `crontab -e`에 추가합니다:
+매일 새벽 2시 30분에 실행하려면(3시 서버 백업, 4시 재시작보다 먼저) 위 명령을 한 번 실행해 본 뒤 `crontab -e`에 추가합니다:
 ```text
-0 4 * * * cd $HOME/apps/kgcl-web && ./scripts/backup-db.sh >> $HOME/backups/kgcl/backup.log 2>&1
+30 2 * * * cd $HOME/apps/kgcl-web && ./scripts/backup-db.sh >> $HOME/backups/kgcl/backup.log 2>&1
 ```
 
 ### 백업을 Cloudflare R2에도 저장
