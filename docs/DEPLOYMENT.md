@@ -36,7 +36,7 @@ git clone https://github.com/taeyunlab/kgcl-website.git kgcl-web
 cd kgcl-web
 cp .env.example .env
 # .env의 POSTGRES_PASSWORD(생성: openssl rand -hex 24)와 TURNSTILE 키 2개(2.5 참고)를 반드시 채우세요
-chmod +x scripts/deploy.sh
+chmod +x scripts/*.sh
 ./scripts/deploy.sh
 ```
 
@@ -118,6 +118,35 @@ DEPLOY_BRANCH=main ./scripts/deploy.sh
 docker images kgcl-web
 IMAGE_TAG=<이전_커밋_해시> HOST_PORT=3001 docker compose up -d --no-build
 ```
+
+### DB 백업
+```bash
+./scripts/backup-db.sh
+```
+`~/backups/kgcl`에 압축 파일을 만들고 14일이 지난 파일은 지웁니다. 사이트는 멈추지 않습니다.
+
+매일 새벽 4시에 실행하려면 위 명령을 한 번 실행해 본 뒤 `crontab -e`에 추가합니다:
+```text
+0 4 * * * cd $HOME/apps/kgcl-web && ./scripts/backup-db.sh >> $HOME/backups/kgcl/backup.log 2>&1
+```
+
+### 백업을 Cloudflare R2에도 저장
+미니PC가 고장 나도 복구할 수 있도록 R2에 암호화해서 올립니다.
+1. R2에 이 백업 전용 버킷을 만들고, **그 버킷에만** 읽기/쓰기가 되는 API 토큰을 발급합니다.
+2. `rclone config`에서 저장소 2개를 만듭니다.
+   - `r2`: 종류 `s3`, 제공자 `Cloudflare`, 발급받은 키와 엔드포인트. 버킷 전용 토큰이면 고급 설정의 `no_check_bucket`을 `true`로 합니다.
+   - `kgcl-backup`: 종류 `crypt`, 대상 `r2:<버킷 이름>`, 암호는 새로 만듭니다.
+3. `.env`에 `BACKUP_REMOTE=kgcl-backup:`을 넣고 `./scripts/backup-db.sh`를 실행해 "외부 저장소 업로드 완료"가 나오는지 봅니다.
+
+> **crypt 암호 2개(password, salt)를 미니PC 밖(비밀번호 관리 앱 등)에도 보관하세요.** 잃어버리면 R2의 백업을 열 수 없습니다.
+
+### DB 복구
+```bash
+rclone copy kgcl-backup:<파일명> ~/backups/kgcl/          # R2에서 가져올 때
+./scripts/restore-db.sh --check ~/backups/kgcl/<파일명>   # 임시 DB에 되살려 건수만 확인
+./scripts/restore-db.sh ~/backups/kgcl/<파일명>           # 지금 DB를 백업 내용으로 바꿈
+```
+실제 복구는 지금 상태를 먼저 백업하고, 도중에 실패하면 기존 DB를 그대로 둡니다. 사이트를 공개하기 전에 한 번 연습해 두세요.
 
 ---
 
