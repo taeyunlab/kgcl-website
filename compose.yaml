@@ -13,6 +13,7 @@ services:
       NEXT_TELEMETRY_DISABLED: "1"
       TZ: Asia/Seoul
       DATABASE_URL: postgres://kgcl:${POSTGRES_PASSWORD}@kgcl-db:5432/kgcl
+      CLIENT_IP_HEADER: ${CLIENT_IP_HEADER:-x-real-ip}
       TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:?.env에 TURNSTILE_SITE_KEY를 설정하세요}
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:?.env에 TURNSTILE_SECRET_KEY를 설정하세요}
     depends_on:

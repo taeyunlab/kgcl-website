@@ -2,9 +2,12 @@ import "server-only";
 import { headers } from "next/headers";
 import { query } from "./db";
 
-/** Nginx가 넣어 주는 실제 접속 IP */
+/**
+ * 실제 접속 IP. 앞단이 항상 덮어쓰는 헤더만 믿어야 방문자가 IP를 속일 수 없습니다.
+ * Nginx는 x-real-ip, Cloudflare Tunnel은 cf-connecting-ip (.env의 CLIENT_IP_HEADER)
+ */
 export async function clientIp(): Promise<string> {
-  return (await headers()).get("x-real-ip") ?? "";
+  return (await headers()).get(process.env.CLIENT_IP_HEADER || "x-real-ip") ?? "";
 }
 
 /** 최근 minutes분 동안의 횟수가 max 이상이면 true */

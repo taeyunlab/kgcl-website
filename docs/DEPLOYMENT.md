@@ -65,6 +65,8 @@ docker compose run --rm kgcl-migrate node scripts/set-admin-password.mjs admin
 
 ## 3. 도메인 연결 및 HTTPS(SSL) 적용
 
+> **Cloudflare Tunnel을 쓰는 경우** 포트포워딩, Nginx, certbot(아래 3.1~3.3)은 필요 없습니다. 터널의 Public Hostname을 `kgcl-web`으로 연결하고, `.env`에 `CLIENT_IP_HEADER=cf-connecting-ip`를 넣으세요. 넣지 않으면 모든 방문자가 같은 IP로 처리되어 문의와 로그인 횟수 제한이 전체에 걸립니다.
+
 ### 3.1 DNS 설정 (가비아 / Cloudflare / 후이즈 등 도메인 관리 페이지)
 도메인 DNS 레코드에 미니PC의 공인 IP를 등록합니다.
 
