@@ -17,7 +17,7 @@ export default function NoticeBoard({ notices }: NoticeBoardProps) {
     return notices.filter(
       (n) =>
         n.title.toLowerCase().includes(q) ||
-        n.content.some((line) => line.toLowerCase().includes(q))
+        n.content.toLowerCase().includes(q)
     );
   }, [notices, keyword]);
 

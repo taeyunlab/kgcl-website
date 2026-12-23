@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { loginUser } from "@/lib/auth";
+import { getCurrentUser, loginUser } from "@/lib/auth";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -33,7 +33,13 @@ export default function LoginForm() {
       return;
     }
 
-    router.push("/");
+    // 문의 작성 화면에서 로그인하러 온 경우에는 그 화면으로 돌아갑니다.
+    const next = new URLSearchParams(window.location.search).get("next");
+    if (next === "/community/inquiry/write") {
+      router.push(next);
+      return;
+    }
+    router.push(getCurrentUser()?.role === "admin" ? "/admin/inquiries" : "/");
   };
 
   return (
@@ -93,9 +99,6 @@ export default function LoginForm() {
         <Link href="/register">회원가입 →</Link>
       </div>
 
-      <div className="rd-auth-notice">
-        현재 미리보기 환경에서는 브라우저 로컬 저장소를 통해 회원가입·로그인 동작을 테스트할 수 있습니다. 운영 배포 시 백엔드 DB 인증으로 연동됩니다.
-      </div>
     </div>
   );
 }

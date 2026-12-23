@@ -1,11 +1,16 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import SubPageLayout from "@/components/layout/SubPageLayout";
 import NoticeBoard from "@/components/community/NoticeBoard";
-import { NOTICES } from "@/data/notices";
+import { getNotices } from "@/data/notices";
 
 export const metadata: Metadata = {
   title: "공지사항",
 };
+
+async function Notices() {
+  return <NoticeBoard notices={await getNotices()} />;
+}
 
 export default function NoticePage() {
   return (
@@ -14,7 +19,9 @@ export default function NoticePage() {
       activeGroupId="community"
       activeHref="/community/notice"
     >
-      <NoticeBoard notices={NOTICES} />
+      <Suspense fallback={<p className="rd-loading">불러오는 중입니다.</p>}>
+        <Notices />
+      </Suspense>
     </SubPageLayout>
   );
 }

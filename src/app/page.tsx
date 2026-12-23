@@ -1,6 +1,21 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import HeroSlider from "@/components/home/HeroSlider";
-import { COMPANY_INFO, HOME_NOTICES } from "@/data/company";
+import { COMPANY_INFO } from "@/data/company";
+import { getNotices } from "@/data/notices";
+
+async function HomeNotices() {
+  const notices = await getNotices(3);
+  return notices.map((notice) => (
+    <Link key={notice.id} href={`/community/notice/${notice.id}`} className="rd-notice-item">
+      <div className="rd-notice-left">
+        <span className="rd-badge">{notice.category}</span>
+        <span className="rd-notice-title">{notice.title}</span>
+      </div>
+      <span className="rd-notice-date">{notice.date.replaceAll("-", ". ")}</span>
+    </Link>
+  ));
+}
 
 export default function HomePage() {
   return (
@@ -35,7 +50,7 @@ export default function HomePage() {
                 </svg>
               </div>
               <div className="rd-card-body">
-                <h3>사업소개</h3>
+                <h3>시설현황 · 운송사업</h3>
                 <p>위험물 저장·처리시설, 국내화물운송 및 해상수출입 서비스를 안내합니다.</p>
               </div>
               <span className="rd-card-arrow" aria-hidden="true">→</span>
@@ -68,17 +83,9 @@ export default function HomePage() {
             </div>
 
             <div className="rd-notice-list">
-              {HOME_NOTICES.map((notice) => (
-                <Link key={notice.id} href={notice.href} className="rd-notice-item">
-                  <div className="rd-notice-left">
-                    <span className="rd-badge">공지</span>
-                    <span className="rd-notice-title">{notice.title}</span>
-                  </div>
-                  <span className="rd-notice-date">
-                    {notice.date.replaceAll("-", ". ")}
-                  </span>
-                </Link>
-              ))}
+              <Suspense fallback={null}>
+                <HomeNotices />
+              </Suspense>
             </div>
 
             <Link href="/community/notice" className="rd-btn-outline">

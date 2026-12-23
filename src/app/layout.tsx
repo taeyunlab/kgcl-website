@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import SiteShell from "@/components/layout/SiteShell";
+import VisitTracker from "@/components/layout/VisitTracker";
 import "@/styles/redesign.css";
 
 export const viewport: Viewport = {
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko">
+    <html lang="ko" data-scroll-behavior="smooth">
       <head>
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <SiteShell>{children}</SiteShell>
+        <VisitTracker />
       </body>
     </html>
   );

@@ -1,146 +1,53 @@
+import { loginAction, logoutAction, registerAction } from "@/app/actions/auth";
+
+// 화면(헤더, 로그인 폼)에서 쓰는 로그인 상태. 실제 확인은 서버가 세션 쿠키로 합니다.
 export interface AuthUser {
-  username: string;
   name: string;
-  company: string;
-  phone: string;
-  email: string;
-  createdAt: string;
+  role: "member" | "admin";
 }
 
-interface StoredUser extends AuthUser {
-  passwordHash: string;
-}
-
-const USERS_KEY = "kgcl_users_v1";
-const SESSION_KEY = "kgcl_session_v1";
 const AUTH_EVENT = "kgcl-auth-change";
+let currentUser: AuthUser | null = null;
+let loaded: Promise<void> | null = null;
 
-async function hashPassword(raw: string): Promise<string> {
-  if (typeof window !== "undefined" && window.crypto?.subtle) {
-    const data = new TextEncoder().encode(raw);
-    const digest = await window.crypto.subtle.digest("SHA-256", data);
-    return Array.from(new Uint8Array(digest))
-      .map((b) => b.toString(16).padStart(2, "0"))
-      .join("");
-  }
-  return btoa(unescape(encodeURIComponent(raw)));
-}
-
-function readUsers(): StoredUser[] {
-  if (typeof window === "undefined") return [];
+async function load(): Promise<void> {
   try {
-    const raw = window.localStorage.getItem(USERS_KEY);
-    return raw ? (JSON.parse(raw) as StoredUser[]) : [];
+    const response = await fetch("/api/me", { cache: "no-store" });
+    currentUser = response.ok ? ((await response.json()) as AuthUser | null) : null;
   } catch {
-    return [];
+    currentUser = null;
   }
+  window.dispatchEvent(new Event(AUTH_EVENT));
 }
 
-function writeUsers(users: StoredUser[]): void {
-  window.localStorage.setItem(USERS_KEY, JSON.stringify(users));
-}
-
-function notifyAuthChange(): void {
-  if (typeof window !== "undefined") {
-    window.dispatchEvent(new Event(AUTH_EVENT));
-  }
+export function refreshAuth(): Promise<void> {
+  loaded = load();
+  return loaded;
 }
 
 export function getCurrentUser(): AuthUser | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = window.localStorage.getItem(SESSION_KEY);
-    return raw ? (JSON.parse(raw) as AuthUser) : null;
-  } catch {
-    return null;
-  }
+  return currentUser;
 }
 
 export function subscribeAuth(callback: () => void): () => void {
-  if (typeof window === "undefined") return () => {};
   window.addEventListener(AUTH_EVENT, callback);
-  window.addEventListener("storage", callback);
-  return () => {
-    window.removeEventListener(AUTH_EVENT, callback);
-    window.removeEventListener("storage", callback);
-  };
+  if (!loaded) void refreshAuth();
+  return () => window.removeEventListener(AUTH_EVENT, callback);
 }
 
-export async function registerUser(input: {
-  username: string;
-  password: string;
-  name: string;
-  company: string;
-  phone: string;
-  email: string;
-}): Promise<{ ok: true; user: AuthUser } | { ok: false; error: string }> {
-  const username = input.username.trim().toLowerCase();
-  const users = readUsers();
-
-  if (users.some((u) => u.username === username)) {
-    return { ok: false, error: "이미 사용 중인 아이디입니다." };
-  }
-
-  const passwordHash = await hashPassword(input.password);
-  const newUser: StoredUser = {
-    username,
-    name: input.name.trim(),
-    company: input.company.trim(),
-    phone: input.phone.trim(),
-    email: input.email.trim(),
-    createdAt: new Date().toISOString(),
-    passwordHash,
-  };
-
-  writeUsers([...users, newUser]);
-
-  const sessionUser: AuthUser = {
-    username: newUser.username,
-    name: newUser.name,
-    company: newUser.company,
-    phone: newUser.phone,
-    email: newUser.email,
-    createdAt: newUser.createdAt,
-  };
-  window.localStorage.setItem(SESSION_KEY, JSON.stringify(sessionUser));
-  notifyAuthChange();
-
-  return { ok: true, user: sessionUser };
+export async function registerUser(input: Parameters<typeof registerAction>[0]) {
+  const result = await registerAction(input);
+  if (result.ok) await refreshAuth();
+  return result;
 }
 
-export async function loginUser(
-  usernameInput: string,
-  password: string
-): Promise<{ ok: true; user: AuthUser } | { ok: false; error: string }> {
-  const username = usernameInput.trim().toLowerCase();
-  const users = readUsers();
-  const found = users.find((u) => u.username === username);
-  if (!found) {
-    return { ok: false, error: "아이디 또는 비밀번호가 올바르지 않습니다." };
-  }
-
-  const passwordHash = await hashPassword(password);
-  if (found.passwordHash !== passwordHash) {
-    return { ok: false, error: "아이디 또는 비밀번호가 올바르지 않습니다." };
-  }
-
-  const sessionUser: AuthUser = {
-    username: found.username,
-    name: found.name,
-    company: found.company,
-    phone: found.phone,
-    email: found.email,
-    createdAt: found.createdAt,
-  };
-  window.localStorage.setItem(SESSION_KEY, JSON.stringify(sessionUser));
-  notifyAuthChange();
-
-  return { ok: true, user: sessionUser };
+export async function loginUser(username: string, password: string) {
+  const result = await loginAction(username, password);
+  if (result.ok) await refreshAuth();
+  return result;
 }
 
-export function logoutUser(): void {
-  if (typeof window === "undefined") return;
-  window.localStorage.removeItem(SESSION_KEY);
-  notifyAuthChange();
+export async function logoutUser(): Promise<void> {
+  await logoutAction();
+  await refreshAuth();
 }
-

@@ -12,6 +12,12 @@ services:
       NODE_ENV: production
       NEXT_TELEMETRY_DISABLED: "1"
       TZ: Asia/Seoul
+      DATABASE_URL: postgres://kgcl:${POSTGRES_PASSWORD}@kgcl-db:5432/kgcl
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:?.env에 TURNSTILE_SITE_KEY를 설정하세요}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:?.env에 TURNSTILE_SECRET_KEY를 설정하세요}
+    depends_on:
+      kgcl-db:
+        condition: service_healthy
     security_opt:
       - no-new-privileges:true
     cap_drop:
@@ -23,6 +29,48 @@ services:
         max-file: "3"
     networks:
       - kgcl-net
+
+  kgcl-db:
+    image: postgres:17-alpine
+    container_name: kgcl-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kgcl
+      POSTGRES_DB: kgcl
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env에 POSTGRES_PASSWORD를 설정하세요}
+      TZ: Asia/Seoul
+    volumes:
+      - kgcl-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kgcl -d kgcl"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - kgcl-net
+
+  # 최초 1회 데이터 이전용: docker compose run --rm kgcl-migrate
+  kgcl-migrate:
+    profiles: ["tools"]
+    build:
+      context: .
+      target: deps
+    command: ["node", "scripts/migrate-legacy.mjs", "/legacy/kgcl.dump"]
+    environment:
+      DATABASE_URL: postgres://kgcl:${POSTGRES_PASSWORD}@kgcl-db:5432/kgcl
+    volumes:
+      - ./scripts:/app/scripts:ro
+      - ./db:/app/db:ro
+      - ./legacy:/legacy:ro
+    depends_on:
+      kgcl-db:
+        condition: service_healthy
+    networks:
+      - kgcl-net
+
+volumes:
+  kgcl-db-data:
+    name: kgcl-db-data
 
 networks:
   kgcl-net:

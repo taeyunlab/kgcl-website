@@ -23,10 +23,15 @@ export const MAIN_NAVIGATION: MainNavItem[] = [
   },
   {
     id: "facility",
-    label: "사업소개",
+    label: "시설현황",
     href: "/facility",
+    children: [{ label: "시설현황", href: "/facility" }],
+  },
+  {
+    id: "transport",
+    label: "운송사업",
+    href: "/transport/domestic",
     children: [
-      { label: "시설현황", href: "/facility" },
       { label: "국내화물운송", href: "/transport/domestic" },
       { label: "해상수출입", href: "/transport/marine" },
     ],
@@ -44,15 +49,7 @@ export const MAIN_NAVIGATION: MainNavItem[] = [
     children: [
       { label: "공지사항", href: "/community/notice" },
       { label: "온라인문의", href: "/community/inquiry" },
-    ],
-  },
-  {
-    id: "inquiry",
-    label: "문의하기",
-    href: "/community/inquiry",
-    children: [
-      { label: "온라인문의", href: "/community/inquiry" },
-      { label: "찾아오시는길", href: "/company/location" },
+      { label: "고객센터", href: "/community/center" },
     ],
   },
 ];

@@ -21,18 +21,3 @@ export const COMPANY_INFO = {
   },
 } as const;
 
-export const HOME_NOTICES = [
-  {
-    id: 2,
-    title: "안녕하십니까 경기화학입니다.",
-    date: "2020-12-03",
-    href: "/community/notice/2",
-  },
-  {
-    id: 1,
-    title: "[경기화학물류 홈페이지가 리뉴얼 되었습니다.]",
-    date: "2020-11-26",
-    href: "/community/notice/1",
-  },
-] as const;
-

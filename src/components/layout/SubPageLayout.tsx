@@ -15,9 +15,7 @@ export default function SubPageLayout({
   activeHref,
   children,
 }: SubPageLayoutProps) {
-  const normalizedGroupId =
-    activeGroupId === "transport" ? "facility" : activeGroupId;
-  const activeGroup = MAIN_NAVIGATION.find((g) => g.id === normalizedGroupId);
+  const activeGroup = MAIN_NAVIGATION.find((g) => g.id === activeGroupId);
 
   return (
     <div>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { MAIN_NAVIGATION } from "@/data/navigation";
 import {
   getCurrentUser,
@@ -18,6 +19,7 @@ interface MobileDrawerProps {
 export default function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
   const [expandedId, setExpandedId] = useState<string | null>("company");
   const [user, setUser] = useState<AuthUser | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
     const sync = () => setUser(getCurrentUser());
@@ -54,13 +56,24 @@ export default function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
               <span style={{ flex: 1, fontSize: "14px", fontWeight: 600, color: "#0c2d57" }}>
                 {user.name}님
               </span>
+              {user.role === "admin" && (
+                <Link
+                  href="/admin"
+                  className="rd-drawer-auth-btn"
+                  style={{ flex: "0 0 auto", padding: "8px 14px" }}
+                  onClick={onClose}
+                >
+                  관리자
+                </Link>
+              )}
               <button
                 type="button"
                 className="rd-drawer-auth-btn"
                 style={{ flex: "0 0 auto", padding: "8px 14px" }}
-                onClick={() => {
-                  logoutUser();
+                onClick={async () => {
+                  await logoutUser();
                   onClose();
+                  router.push("/");
                 }}
               >
                 로그아웃

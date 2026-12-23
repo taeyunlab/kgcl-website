@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { MAIN_NAVIGATION } from "@/data/navigation";
@@ -18,8 +18,6 @@ interface SiteHeaderProps {
 export default function SiteHeader({ onOpenMobileMenu }: SiteHeaderProps) {
   const router = useRouter();
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [query, setQuery] = useState("");
   const [user, setUser] = useState<AuthUser | null>(null);
 
   useEffect(() => {
@@ -28,34 +26,9 @@ export default function SiteHeader({ onOpenMobileMenu }: SiteHeaderProps) {
     return subscribeAuth(sync);
   }, []);
 
-  const handleLogout = () => {
-    logoutUser();
+  const handleLogout = async () => {
+    await logoutUser();
     router.push("/");
-  };
-
-  const handleSearch = (e: FormEvent) => {
-    e.preventDefault();
-    const q = query.trim().toLowerCase();
-    if (!q) return;
-    if (q.includes("인사") || q.includes("대표") || q.includes("회사")) {
-      router.push("/company/greeting");
-    } else if (q.includes("오시") || q.includes("위치") || q.includes("지도") || q.includes("주소")) {
-      router.push("/company/location");
-    } else if (q.includes("시설") || q.includes("저장") || q.includes("탱크")) {
-      router.push("/facility");
-    } else if (q.includes("국내") || q.includes("화물") || q.includes("운송")) {
-      router.push("/transport/domestic");
-    } else if (q.includes("해상") || q.includes("수출") || q.includes("수입")) {
-      router.push("/transport/marine");
-    } else if (q.includes("공지") || q.includes("소식")) {
-      router.push("/community/notice");
-    } else if (q.includes("문의")) {
-      router.push("/community/inquiry");
-    } else {
-      router.push("/products");
-    }
-    setSearchOpen(false);
-    setQuery("");
   };
 
   return (
@@ -69,6 +42,14 @@ export default function SiteHeader({ onOpenMobileMenu }: SiteHeaderProps) {
           {user ? (
             <>
               <span className="rd-util-user">{user.name}님</span>
+              {user.role === "admin" && (
+                <>
+                  <span className="rd-util-sep" aria-hidden="true" />
+                  <Link href="/admin" className="rd-util-link">
+                    관리자
+                  </Link>
+                </>
+              )}
               <span className="rd-util-sep" aria-hidden="true" />
               <button
                 type="button"
@@ -141,19 +122,6 @@ export default function SiteHeader({ onOpenMobileMenu }: SiteHeaderProps) {
         <div className="rd-header-actions">
           <button
             type="button"
-            className="rd-icon-btn"
-            aria-label="검색 열기"
-            aria-expanded={searchOpen}
-            onClick={() => setSearchOpen((prev) => !prev)}
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-          </button>
-
-          <button
-            type="button"
             className="rd-icon-btn rd-mobile-toggle"
             aria-label="전체 메뉴 열기"
             onClick={onOpenMobileMenu}
@@ -166,26 +134,6 @@ export default function SiteHeader({ onOpenMobileMenu }: SiteHeaderProps) {
           </button>
         </div>
       </div>
-
-      {searchOpen && (
-        <div className="rd-search-bar">
-          <div className="kgcl-container">
-            <form className="rd-search-form" onSubmit={handleSearch}>
-              <input
-                type="search"
-                className="rd-search-input"
-                placeholder="메뉴 또는 품목 검색 (예: 시설현황, 해상수출입, 제품안내, 위치)"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                autoFocus
-              />
-              <button type="submit" className="rd-search-submit">
-                이동
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
     </header>
   );
 }

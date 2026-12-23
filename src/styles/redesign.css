@@ -205,46 +205,6 @@ button {
 }
 
 /* Search Bar Overlay */
-.rd-search-bar {
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
-  padding: 14px 0;
-}
-
-.rd-search-form {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-.rd-search-input {
-  flex: 1;
-  height: 42px;
-  padding: 0 16px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 14px;
-  background: #fff;
-  color: var(--kgcl-text);
-}
-
-.rd-search-input:focus {
-  outline: none;
-  border-color: var(--kgcl-navy);
-}
-
-.rd-search-submit {
-  height: 42px;
-  padding: 0 18px;
-  border-radius: 8px;
-  background: var(--kgcl-navy);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-}
-
 /* Mobile Drawer */
 .rd-drawer-backdrop {
   position: fixed;
@@ -794,7 +754,7 @@ button {
 }
 
 .rd-sub-main {
-  padding: 48px 0 72px;
+  padding: 48px 24px 72px;
   min-height: 460px;
 }
 
@@ -1424,14 +1384,9 @@ button {
 }
 
 /* ===== Inquiry Page ===== */
-.rd-inquiry-grid {
-  display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 32px;
-  align-items: start;
-}
-
 .rd-inquiry-info {
+  max-width: 760px;
+  margin: 0 auto;
   background: var(--kgcl-navy);
   color: #fff;
   border-radius: 14px;
@@ -1452,6 +1407,8 @@ button {
 }
 
 .rd-inquiry-form-card {
+  max-width: 860px;
+  margin: 0 auto;
   background: #fff;
   border: 1px solid #e2e8f0;
   border-radius: 14px;
@@ -1499,7 +1456,6 @@ button {
 }
 
 .rd-form-input,
-.rd-form-select,
 .rd-form-textarea {
   width: 100%;
   padding: 11px 14px;
@@ -1513,7 +1469,6 @@ button {
 }
 
 .rd-form-input:focus,
-.rd-form-select:focus,
 .rd-form-textarea:focus {
   outline: none;
   border-color: var(--kgcl-navy);
@@ -1524,6 +1479,41 @@ button {
   min-height: 150px;
   resize: vertical;
   line-height: 1.65;
+}
+
+.rd-privacy-notice {
+  margin-top: 24px;
+}
+
+.rd-privacy-notice h3 {
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--kgcl-navy);
+}
+
+.rd-privacy-notice table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--kgcl-navy);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rd-privacy-notice th,
+.rd-privacy-notice td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: top;
+  color: #475569;
+  word-break: keep-all;
+}
+
+.rd-privacy-notice th {
+  background: #f8fafc;
+  color: var(--kgcl-navy);
+  white-space: nowrap;
 }
 
 .rd-form-consent {
@@ -1601,12 +1591,6 @@ button {
   font-size: 14px;
   color: #334155;
   line-height: 1.65;
-}
-
-@media screen and (max-width: 960px) {
-  .rd-inquiry-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media screen and (max-width: 640px) {
@@ -1861,4 +1845,34 @@ button {
   .rd-auth-container {
     padding: 26px 20px;
   }
+}
+
+.rd-loading { padding: 40px 0; text-align: center; color: var(--kgcl-muted); }
+.rd-prewrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.rd-reply-row td { background: var(--kgcl-surface); }
+.rd-reply-row .rd-board-link { padding-left: 20px; font-weight: 400; }
+.rd-reply-mark { color: var(--kgcl-muted); }
+.rd-thread-post { scroll-margin-top: 130px; }
+.rd-writer-info { margin-bottom: 20px; padding: 12px 14px; border-radius: 6px; background: var(--kgcl-surface); font-size: 14px; }
+.rd-writer-info a { color: var(--kgcl-blue); font-weight: 600; text-decoration: underline; }
+.rd-form-options { display: grid; gap: 10px; margin-top: 22px; padding: 16px; border: 1px solid var(--kgcl-border); border-radius: 8px; font-size: 14px; }
+.rd-form-options legend { padding: 0 6px; font-weight: 700; color: var(--kgcl-navy); }
+.rd-form-options label { display: flex; align-items: center; gap: 8px; }
+.rd-inquiry-success-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+.rd-secret-row { display: grid; gap: 14px; margin-top: 18px; }
+.rd-secret-row > label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.rd-form-hint { margin-top: 12px; font-size: 13px; color: var(--kgcl-muted); }
+.rd-unlock-form { padding: 20px; border: 1px solid var(--kgcl-border); border-radius: 8px; background: var(--kgcl-surface); font-size: 14px; }
+.rd-unlock-row { display: flex; gap: 10px; max-width: 420px; margin-top: 10px; }
+.rd-unlock-row button { flex: none; }
+
+.rd-pagination { display: flex; justify-content: center; gap: 6px; margin-top: 24px; font-size: 14px; }
+.rd-pagination a { padding: 7px 12px; border: 1px solid var(--kgcl-border); border-radius: 6px; background: #fff; color: var(--kgcl-text); }
+.rd-pagination a[aria-current] { border-color: var(--kgcl-navy); background: var(--kgcl-navy); color: #fff; }
+
+/* 자동등록방지 */
+.rd-turnstile {
+  min-height: 65px;
+  margin-top: 18px;
 }

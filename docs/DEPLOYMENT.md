@@ -35,10 +35,31 @@ mkdir -p ~/apps && cd ~/apps
 git clone https://github.com/taeyunlab/kgcl-website.git kgcl-web
 cd kgcl-web
 cp .env.example .env
-# 필요 시 .env에서 HOST_PORT, NEXT_PUBLIC_SITE_URL 수정
+# .env의 POSTGRES_PASSWORD(생성: openssl rand -hex 24)와 TURNSTILE 키 2개(2.5 참고)를 반드시 채우세요
 chmod +x scripts/deploy.sh
 ./scripts/deploy.sh
 ```
+
+### 2.3 기존 그누보드 데이터 이전 (최초 1회)
+MySQL 덤프를 `legacy/kgcl.dump`로 복사한 뒤 실행합니다. 개인정보가 들어 있으므로 Git에 올리지 마세요.
+```bash
+docker compose run --rm --build kgcl-migrate
+```
+이미 데이터가 있으면 중단되고, 중간에 실패하면 아무것도 저장되지 않습니다.
+
+### 2.4 관리자 로그인
+이전된 관리자 계정(`admin`)은 기존 비밀번호로 로그인합니다. 비밀번호를 모르면 새로 만듭니다.
+```bash
+docker compose run --rm kgcl-migrate node scripts/set-admin-password.mjs admin
+```
+관리자 페이지는 `https://<도메인>/admin`입니다. 로그인한 뒤 "관리자 계정" 메뉴에서 비밀번호를 바꾸세요.
+
+### 2.5 자동등록방지 (Cloudflare Turnstile) 키 발급
+1. Cloudflare 대시보드 > **Turnstile** > 위젯 추가. 호스트 이름에 실제 도메인을 넣고 모드는 **Managed**를 고릅니다.
+2. 발급된 사이트 키와 비밀 키를 `.env`의 `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`에 넣습니다. 비밀 키는 Git에 올리지 마세요.
+3. `docker compose up -d`로 다시 띄웁니다. 이미지를 다시 만들 필요는 없습니다.
+
+회원가입과 비회원 문의에서 확인합니다. 도메인을 Cloudflare로 옮기지 않아도 됩니다.
 
 ---
 
@@ -110,7 +131,7 @@ IMAGE_TAG=<이전_커밋_해시> HOST_PORT=3001 docker compose up -d --no-build
 ---
 
 ## 6. (대안) Vercel에 GitHub 저장소 연결 후 도메인 넣기
-미니PC 대신 Vercel을 사용할 경우:
+미니PC 대신 Vercel을 사용할 경우 (별도 PostgreSQL을 준비하고 `DATABASE_URL`을 설정해야 합니다):
 1. https://vercel.com 에서 `taeyunlab/kgcl-website` 저장소 Import
 2. Deploy 완료 후 **Project Settings → Domains**에서 도메인 추가
 3. 도메인 관리 페이지에서 Vercel이 안내하는 `A` / `CNAME` 레코드 등록 (HTTPS 자동 적용)
