@@ -1876,3 +1876,264 @@ button {
   min-height: 65px;
   margin-top: 18px;
 }
+
+/* ===== Home: 첫 화면, 운송서비스, 취급물질, 안전관리, 조직도 ===== */
+.rd-home-hero h1,
+.rd-home-hero p,
+.rd-home-section h2,
+.rd-home-section h3,
+.rd-home-section p {
+  word-break: keep-all;
+}
+
+.rd-home-hero-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 64px;
+  padding-top: 60px;
+  padding-bottom: 44px;
+}
+
+.rd-home-hero h1 {
+  font-size: clamp(34px, 5vw, 62px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.04em;
+  color: var(--kgcl-navy-dark);
+}
+
+.rd-home-hero-side {
+  flex: 0 1 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  font-size: 17px;
+  color: #475569;
+}
+
+.rd-home-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 26px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--kgcl-navy);
+  transition: background 0.16s ease;
+}
+
+.rd-home-btn:hover {
+  background: #f1f5f9;
+}
+
+.rd-home-btn-fill {
+  background: var(--kgcl-navy);
+  border-color: var(--kgcl-navy);
+  color: #fff;
+}
+
+.rd-home-btn-fill:hover {
+  background: var(--kgcl-navy-dark);
+}
+
+.rd-home-hero-img {
+  width: 100%;
+  height: clamp(240px, 38vw, 560px);
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.rd-home-section {
+  padding: 84px 0;
+  scroll-margin-top: 72px;
+}
+
+.rd-home-section h2 {
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+.rd-home-section h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.rd-home-section p {
+  font-size: 16px;
+  color: #475569;
+}
+
+.rd-home-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 64px;
+  margin-bottom: 36px;
+}
+
+.rd-home-head p {
+  max-width: 520px;
+}
+
+.rd-home-service {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px;
+  align-items: center;
+}
+
+.rd-home-service img {
+  width: 100%;
+  height: 540px;
+  object-fit: cover;
+  object-position: 24% 50%;
+  border-radius: 6px;
+}
+
+.rd-home-service-list {
+  margin-top: 24px;
+  border-top: 2px solid #0f172a;
+}
+
+.rd-home-service-list li {
+  padding: 18px 0;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.rd-home-materials {
+  background: var(--kgcl-navy);
+}
+
+.rd-home-section.rd-home-materials h2 {
+  color: #fff;
+}
+
+.rd-home-section.rd-home-materials p {
+  color: #dbe5f3;
+}
+
+.rd-home-materials a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rd-home-un-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.rd-home-un-grid li {
+  padding: 18px 22px;
+  background: #f58220;
+  border: 3px solid #0f172a;
+  border-radius: 4px;
+  color: #0f172a;
+}
+
+.rd-home-un-grid strong {
+  display: block;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 3px solid #0f172a;
+  font-size: 54px;
+  line-height: 1.1;
+}
+
+.rd-home-un-grid span {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.rd-home-safety-img {
+  width: 100%;
+  height: clamp(240px, 40vw, 500px);
+  object-fit: cover;
+  object-position: 50% 40%;
+  border-radius: 6px;
+}
+
+.rd-home-safety-list,
+.rd-home-org-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 32px;
+}
+
+.rd-home-safety-list {
+  margin-top: 32px;
+}
+
+.rd-home-org {
+  background: #f1f5f9;
+}
+
+.rd-home-org-card {
+  overflow: hidden;
+  background: #fff;
+  border-radius: 6px;
+}
+
+.rd-home-section .rd-home-org-card h3 {
+  padding: 14px 24px;
+  background: var(--kgcl-navy);
+  color: #fff;
+}
+
+.rd-home-org-card ul {
+  display: grid;
+  gap: 10px;
+  padding: 20px 24px 24px;
+  font-size: 17px;
+}
+
+@media screen and (max-width: 960px) {
+  .rd-home-section {
+    padding: 60px 0;
+  }
+
+  .rd-home-service {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .rd-home-service img {
+    height: clamp(280px, 70vw, 480px);
+  }
+
+  .rd-home-un-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rd-home-safety-list,
+  .rd-home-org-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .rd-home-un-grid {
+    gap: 12px;
+  }
+
+  .rd-home-un-grid li {
+    padding: 14px;
+  }
+
+  .rd-home-un-grid strong {
+    font-size: 40px;
+  }
+
+  .rd-home-un-grid span {
+    font-size: 15px;
+  }
+}

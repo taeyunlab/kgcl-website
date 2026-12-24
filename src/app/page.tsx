@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import HeroSlider from "@/components/home/HeroSlider";
+import HomeHero from "@/components/home/HomeHero";
+import HomeSections from "@/components/home/HomeSections";
 import { COMPANY_INFO } from "@/data/company";
 import { getNotices } from "@/data/notices";
 
@@ -20,7 +21,7 @@ async function HomeNotices() {
 export default function HomePage() {
   return (
     <>
-      <HeroSlider />
+      <HomeHero />
 
       <section className="rd-cards-section" aria-label="주요 메뉴 바로가기">
         <div className="kgcl-container">
@@ -72,6 +73,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <HomeSections />
 
       <section className="rd-notice-section" aria-label="공지사항">
         <div className="kgcl-container">
