@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
   },
   other: {
-    "naver-site-verification": "6a8a87c0af5b8e23b0a7035047e88de56e8ca713",
+    "naver-site-verification": "24055df8e5d0ccced132b4a8b21a6e62f503bf2c",
   },
 };
 
