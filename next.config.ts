@@ -26,12 +26,14 @@ const nextConfig: NextConfig = {
       {
         source: "/bbs/board.php",
         has: [{ type: "query", key: "bo_table", value: "sub0501" }],
+        missing: [{ type: "query", key: "wr_id" }],
         destination: "/community/notice",
         permanent: true,
       },
       {
         source: "/bbs/board.php",
         has: [{ type: "query", key: "bo_table", value: "sub0502" }],
+        missing: [{ type: "query", key: "wr_id" }],
         destination: "/community/inquiry",
         permanent: true,
       },
